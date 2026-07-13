@@ -19,14 +19,20 @@ jobs:
 
       - name: Install dependencies
         run: |
-          pip install nuitka tkinterdnd2 zstandard
+          pip install pyinstaller tkinterdnd2
+
+      - name: Download UPX
+        run: |
+          Invoke-WebRequest -Uri "https://github.com/upx/upx/releases/download/v4.2.4/upx-4.2.4-win64.zip" -OutFile upx.zip
+          Expand-Archive upx.zip -DestinationPath upx_dir
+          Move-Item upx_dir\upx-4.2.4-win64\upx.exe upx.exe
 
       - name: Build EXE
         run: |
-          python -m nuitka --onefile --windows-console-mode=disable --windows-product-name=FileCrypt --windows-file-version=1.0.0.0 --output-filename=FileCrypt.exe main.py
+          pyinstaller --onefile --windowed --name FileCrypt --upx-dir . main.py
 
       - name: Upload EXE
         uses: actions/upload-artifact@v4
         with:
           name: FileCrypt-Windows
-          path: FileCrypt.exe
+          path: dist/FileCrypt.exe
