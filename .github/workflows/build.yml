@@ -19,14 +19,14 @@ jobs:
 
       - name: Install dependencies
         run: |
-          pip install pyinstaller tkinterdnd2
+          pip install nuitka tkinterdnd2 zstandard
 
       - name: Build EXE
         run: |
-          pyinstaller --onefile --windowed --name FileCrypt main.py
+          python -m nuitka --onefile --windows-console-mode=disable --windows-product-name=FileCrypt --windows-file-version=1.0.0.0 --output-filename=FileCrypt.exe main.py
 
       - name: Upload EXE
         uses: actions/upload-artifact@v4
         with:
           name: FileCrypt-Windows
-          path: dist/FileCrypt.exe
+          path: FileCrypt.exe
